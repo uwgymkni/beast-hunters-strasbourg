@@ -1,11 +1,11 @@
 /* ============================================================
-   Plant Hunters Strasbourg — Service Worker
+   Beast Hunters Strasbourg — Service Worker
    Cache-First-Strategie: Nach dem ersten Laden funktioniert
    die App komplett offline.
    Bei Änderungen an der App: CACHE_NAME-Version hochzählen!
    ============================================================ */
 
-const CACHE_NAME = "plant-hunters-v1";
+const CACHE_NAME = "beast-hunters-v1";
 
 const ASSETS = [
   "./",

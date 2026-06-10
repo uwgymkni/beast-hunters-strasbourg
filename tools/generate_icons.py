@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Erzeugt die PNG-App-Icons (Blatt-Logo) nur mit der Python-Standardbibliothek.
+"""Erzeugt die PNG-App-Icons (Pfoten-Logo) nur mit der Python-Standardbibliothek.
 
 Aufruf:  python3 tools/generate_icons.py
 Schreibt: icons/icon-192.png, icons/icon-512.png,
@@ -14,12 +14,11 @@ import zlib
 OUT_DIR = os.path.join(os.path.dirname(__file__), "..", "icons")
 
 # Farben (RGB)
-BG_TOP = (14, 26, 46)      # dunkles Blau
-BG_BOTTOM = (16, 51, 31)   # dunkles Grün
-LEAF_DARK = (22, 163, 74)
-LEAF_LIGHT = (134, 239, 172)
-RIB = (11, 18, 32)
-SUN = (251, 191, 36)
+BG_TOP = (26, 13, 8)        # dunkles Braun
+BG_BOTTOM = (69, 16, 16)    # dunkles Rot
+PAW_DARK = (217, 119, 6)    # Bernstein
+PAW_LIGHT = (253, 230, 138) # helles Gold
+DOT = (239, 68, 68)         # roter Akzentpunkt
 
 
 def lerp(a, b, t):
@@ -33,13 +32,25 @@ def render(size, rounded, supersample=2):
     half = s / 2.0
     corner = s * 0.22 if rounded else 0.0
 
-    # Blattgeometrie (im gedrehten Koordinatensystem, 45 Grad)
-    angle = math.radians(45)
-    cos_a, sin_a = math.cos(angle), math.sin(angle)
-    leaf_len = s * 0.62          # Länge der Blattachse
-    leaf_width = s * 0.20        # halbe maximale Breite
-    rib_w = s * 0.009
-    sun_cx, sun_cy, sun_r = s * 0.77, s * 0.23, s * 0.052
+    # Pfotengeometrie: großer Ballen + 4 Zehen
+    pad_cx, pad_cy = 0.50 * s, 0.64 * s
+    pad_rx, pad_ry = 0.18 * s, 0.149 * s
+    toes = [
+        (0.285 * s, 0.425 * s, 0.070 * s),
+        (0.428 * s, 0.336 * s, 0.076 * s),
+        (0.572 * s, 0.336 * s, 0.076 * s),
+        (0.715 * s, 0.425 * s, 0.070 * s),
+    ]
+    paw_top, paw_bottom = 0.26 * s, 0.79 * s
+    dot_cx, dot_cy, dot_r = 0.79 * s, 0.21 * s, 0.043 * s
+
+    def in_paw(x, y):
+        if ((x - pad_cx) / pad_rx) ** 2 + ((y - pad_cy) / pad_ry) ** 2 <= 1.0:
+            return True
+        for tx, ty, tr in toes:
+            if math.hypot(x - tx, y - ty) <= tr:
+                return True
+        return False
 
     pixels = bytearray()
     for py in range(size):
@@ -61,24 +72,15 @@ def render(size, rounded, supersample=2):
                     t = (x + y) / (2.0 * s)
                     cr, cg, cb = lerp(BG_TOP, BG_BOTTOM, t)
 
-                    # Sonne
-                    if math.hypot(x - sun_cx, y - sun_cy) < sun_r:
-                        cr, cg, cb = SUN
+                    # Roter Akzentpunkt
+                    if math.hypot(x - dot_cx, y - dot_cy) < dot_r:
+                        cr, cg, cb = DOT
 
-                    # In Blatt-Koordinaten drehen (u = Achse, v = quer)
-                    dx, dy = x - half, y - half
-                    u = dx * sin_a + dy * cos_a   # entlang der Achse
-                    v = dx * cos_a - dy * sin_a   # quer zur Achse
-
-                    if abs(u) <= leaf_len / 2.0:
-                        un = 2.0 * u / leaf_len           # -1 .. 1
-                        edge = leaf_width * (1.0 - un * un)
-                        if abs(v) <= edge:
-                            tt = (un + 1.0) / 2.0
-                            cr, cg, cb = lerp(LEAF_DARK, LEAF_LIGHT, tt)
-                            # Mittelrippe
-                            if abs(v) <= rib_w and abs(un) < 0.82:
-                                cr, cg, cb = RIB
+                    # Pfote (Verlauf von Gold oben zu Bernstein unten)
+                    if in_paw(x, y):
+                        tt = (y - paw_top) / (paw_bottom - paw_top)
+                        tt = min(max(tt, 0.0), 1.0)
+                        cr, cg, cb = lerp(PAW_LIGHT, PAW_DARK, tt)
 
                     r += cr
                     g += cg

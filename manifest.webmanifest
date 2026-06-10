@@ -1,14 +1,14 @@
 {
-  "name": "Plant Hunters Strasbourg",
-  "short_name": "Plant Hunters",
-  "description": "Geheime Pflanzen-Missionen im Botanischen Garten Straßburg",
+  "name": "Beast Hunters Strasbourg",
+  "short_name": "Beast Hunters",
+  "description": "Geheime Tier-Missionen im Zoologischen Museum Straßburg",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b1220",
-  "theme_color": "#0b1220",
+  "background_color": "#1a0d08",
+  "theme_color": "#1a0d08",
   "icons": [
     {
       "src": "icons/icon.svg",

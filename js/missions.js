@@ -1,156 +1,168 @@
 /* ============================================================
-   Plant Hunters Strasbourg — Missionsdaten
+   Beast Hunters Strasbourg — Missionsdaten
    Jede Mission: id, emoji, title, teaser (Startseite),
    description / photo / talk (Detailansicht), accent (Farbe).
    ============================================================ */
 
 const MISSIONS = [
   {
-    id: "baumgigant",
-    emoji: "🌳",
-    title: "Baumgigant",
-    teaser: "Finde den beeindruckendsten Baum des ganzen Gartens.",
+    id: "arena-champion",
+    emoji: "⚔️",
+    title: "Arena-Champion",
+    teaser: "Wer ist der König der Arena?",
     description:
-      "Irgendwo in diesem Garten steht ein echter Gigant: riesig, uralt oder einfach " +
-      "völlig verrückt gewachsen. Streift durch den Garten und findet DEN Baum, " +
-      "der euch am meisten umhaut. Größe zählt — aber auch Form, Rinde und Ausstrahlung!",
+      "Stellt euch vor: Alle Tiere des Museums treten in einer riesigen Arena " +
+      "gegeneinander an — jedes gegen jedes. Streift durch die Säle und findet " +
+      "das Tier, das am Ende ganz oben steht. Größe zählt, aber auch Schnelligkeit, " +
+      "Panzer, Gift oder fiese Tricks!",
     photo:
-      "Macht ein Foto eures Giganten. Profi-Trick: Stellt eine Person daneben, " +
-      "damit man sieht, wie riesig er wirklich ist.",
+      "Macht ein Foto eures Champions — am besten aus einem dramatischen Winkel, " +
+      "wie auf einem Kampfplakat.",
     talk:
-      "Diskutiert in der Gruppe: Wie alt könnte dieser Baum sein? " +
-      "Was hat er wohl alles schon erlebt?",
-    accent: "#4ade80"
+      "Begründet eure Wahl: Warum gewinnt euer Tier gegen ALLE anderen? " +
+      "Und welcher Gegner wäre am gefährlichsten geworden?",
+    accent: "#ef4444"
   },
   {
-    id: "alienpflanze",
-    emoji: "👽",
-    title: "Alienpflanze",
-    teaser: "Finde etwas, das nicht von dieser Welt zu stammen scheint.",
+    id: "knochenkoenig",
+    emoji: "🦴",
+    title: "Knochenkönig",
+    teaser: "Die Herrscher der Knochenwelt.",
     description:
-      "Achtung, Forschungsteam: Im Garten wurden Lebensformen gesichtet, die aussehen, " +
-      "als kämen sie von einem fremden Planeten. Findet die Pflanze, die am WENIGSTEN " +
-      "wie eine Pflanze aussieht. Je seltsamer, desto besser!",
+      "Knochen erzählen Geschichten: von Kämpfen, von Jagd, von Millionen Jahren " +
+      "Evolution. Findet das beeindruckendste Skelett im ganzen Museum — riesig, " +
+      "winzig, uralt oder einfach völlig bizarr gebaut.",
     photo:
-      "Macht ein Beweisfoto eurer Alienpflanze — am besten ganz nah, " +
-      "damit man die außerirdischen Details erkennt.",
+      "Macht ein Foto eures Knochenkönigs. Profi-Trick: Fotografiert es so, " +
+      "dass man die spektakulärste Stelle des Skeletts genau erkennt.",
     talk:
-      "Diskutiert in der Gruppe: Was genau macht diese Pflanze so fremdartig? " +
-      "Warum könnte sie so aussehen?",
-    accent: "#a78bfa"
+      "Diskutiert im Team: Was macht dieses Skelett so besonders? " +
+      "Erkennt ihr am Knochenbau, wie das Tier gelebt hat?",
+    accent: "#e7e5e4"
   },
   {
-    id: "giftmeister",
-    emoji: "☠️",
-    title: "Giftmeister",
-    teaser: "Spüre eine Pflanze auf, die gefährlich werden könnte.",
+    id: "tarnmeister",
+    emoji: "🕵️",
+    title: "Tarnmeister",
+    teaser: "Der Meister des Unsichtbarwerdens.",
     description:
-      "Manche Pflanzen sehen harmlos aus — und sind in Wahrheit kleine Chemiefabriken. " +
-      "Findet eine Pflanze, die giftig oder gefährlich sein könnte. Hinweise gibt es oft " +
-      "auf den Schildern! ⚠️ WICHTIG: Nur gucken, NICHT anfassen und nichts probieren!",
+      "Manche Tiere kämpfen nicht — sie verschwinden einfach. Findet ein Tier, " +
+      "das sich in seiner Umgebung besonders gut verstecken könnte: durch Farbe, " +
+      "Muster, Form oder einen genialen Verkleidungstrick.",
     photo:
-      "Fotografiert eure Verdächtige mitsamt Schild (falls vorhanden) — " +
-      "aber haltet Abstand wie echte Profis.",
+      "Macht ein Beweisfoto eures Tarnmeisters — ganz nah, damit man " +
+      "sein Tarn-Outfit gut erkennen kann.",
     talk:
-      "Diskutiert in der Gruppe: Warum produzieren Pflanzen überhaupt Gift? " +
-      "Wen wollen sie damit abwehren?",
-    accent: "#f87171"
+      "Erklärt im Team: Warum funktioniert diese Tarnung so gut? " +
+      "Und wo würde euer Tier sofort auffliegen?",
+    accent: "#b5a642"
   },
   {
-    id: "pflanzenarzt",
-    emoji: "💊",
-    title: "Pflanzenarzt",
-    teaser: "Entdecke eine Pflanze, die als Medizin genutzt wird.",
+    id: "tiergenie",
+    emoji: "🧠",
+    title: "Tiergenie",
+    teaser: "Großes Gehirn gesucht.",
     description:
-      "Lange bevor es Apotheken gab, war die Natur die einzige Medizin. Findet eine " +
-      "Pflanze, die Menschen heilt oder als Heilpflanze genutzt wird. Tipp: Lest die " +
-      "Schilder — oft steht dort, wofür eine Pflanze verwendet wird.",
+      "Im Tierreich gibt es echte Superhirne: Werkzeugbenutzer, Trickser, " +
+      "Problemlöser. Findet das Tier im Museum, das auf euch am intelligentesten " +
+      "wirkt. Achtung: Klug aussehen und klug sein ist nicht dasselbe!",
     photo:
-      "Macht ein Foto eurer Heilpflanze. Bonus: Fotografiert auch das Schild " +
-      "mit den Infos dazu.",
+      "Macht ein Foto eures Tiergenies — gerne mit seinem 'klügsten' " +
+      "Gesichtsausdruck.",
     talk:
-      "Diskutiert in der Gruppe: Gegen was hilft eure Pflanze? " +
-      "Kennt ihr Medikamente oder Hausmittel, die aus Pflanzen gemacht werden?",
+      "Diskutiert im Team: Woran erkennt man, dass ein Tier intelligent ist? " +
+      "Findet mindestens zwei Hinweise an eurem Tier.",
+    accent: "#f472b6"
+  },
+  {
+    id: "albtraumtier",
+    emoji: "😱",
+    title: "Albtraumtier",
+    teaser: "Nicht allein im Wald …",
+    description:
+      "Mitternacht. Dunkler Wald. Ein Knacken hinter dir … Findet das Tier, " +
+      "dem ihr nachts auf KEINEN Fall begegnen wollt. Es muss nicht das größte " +
+      "sein — manchmal sind die kleinen die gruseligsten.",
+    photo:
+      "Macht ein Foto eures Albtraumtiers — je gruseliger der Blickwinkel, " +
+      "desto besser.",
+    talk:
+      "Begründet eure Wahl: Was genau macht dieses Tier so unheimlich? " +
+      "Wäre es in echt überhaupt gefährlich für euch?",
+    accent: "#a855f7"
+  },
+  {
+    id: "jurassic-lab",
+    emoji: "🦖",
+    title: "Jurassic Lab",
+    teaser: "Zeit für verrückte Genexperimente.",
+    description:
+      "Willkommen im geheimen Genlabor! Wählt zwei oder drei Tiere aus dem Museum " +
+      "aus und erschafft daraus ein neues Superwesen. Gebt ihm einen Namen und " +
+      "überlegt euch seine Fähigkeiten und besonderen Kräfte.",
+    photo:
+      "Macht Fotos von allen 'Zutaten-Tieren' eures Experiments — " +
+      "das sind eure Labor-Unterlagen.",
+    talk:
+      "Erfindet gemeinsam: Wie heißt euer Superwesen? Welche Kräfte hat es " +
+      "von welchem Tier geerbt? Und was ist seine Geheimwaffe?",
+    accent: "#a3e635"
+  },
+  {
+    id: "tier-der-zukunft",
+    emoji: "🚀",
+    title: "Tier der Zukunft",
+    teaser: "Der Überlebenskünstler.",
+    description:
+      "Die Welt verändert sich — und nur die anpassungsfähigsten Tiere bleiben. " +
+      "Findet das Tier, das es vermutlich auch in 1000 Jahren noch geben wird. " +
+      "Was macht es so unzerstörbar?",
+    photo:
+      "Macht ein Foto eures Zukunftskandidaten — der Star der nächsten " +
+      "1000 Jahre verdient ein gutes Porträt.",
+    talk:
+      "Diskutiert im Team: Warum überlebt genau dieses Tier? " +
+      "Welche Tiere haben eurer Meinung nach die schlechtesten Karten?",
     accent: "#38bdf8"
   },
   {
-    id: "weltreisende",
-    emoji: "🌍",
-    title: "Weltreisende",
-    teaser: "Finde eine Pflanze von einem anderen Kontinent.",
-    description:
-      "Dieser Garten ist ein Flughafen für Pflanzen aus aller Welt. Findet eine Pflanze, " +
-      "die ursprünglich von einem ANDEREN Kontinent stammt — Asien, Amerika, Afrika oder " +
-      "Australien. Die Herkunft steht meistens auf dem Schild.",
-    photo:
-      "Fotografiert eure Weltreisende zusammen mit dem Schild, " +
-      "auf dem ihre Herkunft steht.",
-    talk:
-      "Diskutiert in der Gruppe: Wie ist diese Pflanze wohl nach Straßburg gekommen? " +
-      "Und überlebt sie hier draußen den Winter?",
-    accent: "#fbbf24"
-  },
-  {
-    id: "blattmonster",
-    emoji: "🍃",
-    title: "Blattmonster",
-    teaser: "Jage das größte oder verrückteste Blatt im Garten.",
-    description:
-      "Riesig, gezackt, behaart, löchrig oder geformt wie eine Hand? Findet das größte " +
-      "ODER ungewöhnlichste Blatt im ganzen Garten. 🍃 Wichtig: Blätter bleiben dran — " +
-      "wir jagen nur mit der Kamera!",
-    photo:
-      "Macht ein Foto eures Blattmonsters. Haltet eure Hand daneben " +
-      "(ohne es abzureißen!), damit man die Größe vergleichen kann.",
-    talk:
-      "Diskutiert in der Gruppe: Warum könnte dieses Blatt so groß oder so " +
-      "seltsam geformt sein? Was bringt das der Pflanze?",
-    accent: "#34d399"
-  },
-  {
-    id: "wuestenheld",
-    emoji: "🏜️",
-    title: "Wüstenheld",
-    teaser: "Finde einen Überlebenskünstler der Trockenheit.",
-    description:
-      "Wochenlang kein Regen, brennende Sonne — und trotzdem am Leben. Findet eine " +
-      "Pflanze, die extreme Trockenheit überleben kann. Achtet auf dicke Blätter, " +
-      "Stacheln oder wachsartige Oberflächen: Das sind ihre Survival-Tricks.",
-    photo:
-      "Macht ein Foto eures Wüstenhelden — so nah, dass man seine " +
-      "Survival-Ausrüstung (Stacheln, dicke Blätter …) gut erkennt.",
-    talk:
-      "Diskutiert in der Gruppe: Mit welchen Tricks spart eure Pflanze Wasser? " +
-      "Findet mindestens zwei!",
-    accent: "#fb923c"
-  },
-  {
-    id: "lieblingsfund",
+    id: "museumsstar",
     emoji: "🏆",
-    title: "Lieblingsfund",
-    teaser: "Kürt euren persönlichen Champion der Expedition.",
+    title: "Museumsstar",
+    teaser: "Das Highlight des Museums.",
     description:
-      "Das große Finale! Schaut auf alles zurück, was ihr heute entdeckt habt, und " +
-      "wählt euren absoluten Lieblingsfund — die Pflanze, der Baum oder das Detail, " +
-      "das euch am meisten begeistert hat. Euer Team, eure Wahl!",
+      "Das große Finale! Schaut auf eure ganze Expedition zurück und kürt euren " +
+      "persönlichen Favoriten — das Tier oder Objekt, das euch am meisten " +
+      "beeindruckt hat. Euer Team, eure Wahl!",
     photo:
-      "Macht ein Sieger-Foto eures Lieblingsfunds. Gerne als Team-Selfie " +
+      "Macht ein Sieger-Foto eures Museumsstars. Gerne als Team-Selfie " +
       "mit eurem Champion!",
     talk:
-      "Diskutiert in der Gruppe: Warum ist genau DAS euer Favorit? " +
+      "Begründet kurz im Team: Warum ist genau DAS euer Highlight? " +
       "Einigt euch auf die drei besten Gründe.",
-    accent: "#f472b6"
+    accent: "#fbbf24"
   }
 ];
 
 /* Zufällige Erfolgsmeldungen beim Abschließen einer Mission */
 const SUCCESS_MESSAGES = [
-  "Mission erfüllt! 🌟",
-  "Das Forschungsteam ist beeindruckt! 🔬",
-  "Neue Erkenntnisse gesammelt! 🧠",
-  "Stark! Ihr seid echte Plant Hunters! 🌿",
-  "Eintrag ins Expeditionslogbuch! 📒",
-  "Die Wissenschaft dankt euch! 🧪",
-  "Boom! Wieder eine Mission im Sack! 💪",
-  "Legendärer Fund gesichert! ✨"
+  "Neue Spezies dokumentiert! 🔬",
+  "Tierakte aktualisiert! 🐾",
+  "Forschungsdaten gesichert! 📁",
+  "Expedition erfolgreich! 🧭",
+  "Mission bestätigt! ✅",
+  "Neue Entdeckung registriert! 🌍",
+  "Wissenschaftsteam beeindruckt! 🏆"
+];
+
+/* Zufälliger Forschungstipp beim Start der App */
+const RESEARCH_TIPS = [
+  "Manche Tiere verändern ihr Aussehen im Laufe ihres Lebens.",
+  "Nicht die größten Tiere sind die gefährlichsten.",
+  "Viele Tierarten nutzen Tarnung statt Stärke.",
+  "Die Zähne verraten, was ein Tier frisst.",
+  "Augen nach vorne = Jäger. Augen zur Seite = Gejagter.",
+  "Die gefährlichsten Tiere der Welt sind oft winzig klein.",
+  "Knochen verraten, wie sich ein Tier bewegt hat.",
+  "Manche Tiere im Museum sind heute schon ausgestorben — findet ihr eins?"
 ];
