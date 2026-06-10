@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Plant Hunters Strasbourg</title>
+  <meta name="description" content="Geheime Pflanzen-Missionen im Botanischen Garten Straßburg" />
+
+  <!-- PWA -->
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Plant Hunters" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== Splash Screen ===== -->
+  <div id="splash" aria-hidden="true">
+    <div class="splash-logo">🌿</div>
+    <div class="splash-title">PLANT&nbsp;HUNTERS</div>
+    <div class="splash-sub">Strasbourg Edition</div>
+  </div>
+
+  <!-- ===== Startseite ===== -->
+  <main id="home-view">
+    <header class="hero">
+      <div class="hero-badge">⚡ GEHEIME MISSION</div>
+      <h1 class="hero-title"><span class="hero-leaf">🌿</span> Plant Hunters</h1>
+      <p class="hero-sub">Botanischer Garten · Straßburg</p>
+    </header>
+
+    <section class="progress-card" aria-live="polite">
+      <div class="progress-row">
+        <span id="progress-label">0 von 8 Missionen abgeschlossen</span>
+        <span id="progress-percent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <div id="trophy-banner" class="trophy-banner" hidden>
+        🏆 ALLE MISSIONEN ERFÜLLT! Ihr seid offiziell Plant Hunters! 🎉
+      </div>
+    </section>
+
+    <section id="mission-list" class="mission-list" aria-label="Missionen"></section>
+
+    <footer class="home-footer">
+      <button id="reset-btn" class="reset-btn" type="button">🔄 Neue Expedition starten</button>
+    </footer>
+  </main>
+
+  <!-- ===== Missionsansicht ===== -->
+  <section id="detail-view" hidden>
+    <div class="detail-scroll">
+      <div class="detail-hero">
+        <div id="detail-emoji" class="detail-emoji">🌳</div>
+        <div id="detail-status" class="detail-status" hidden>✅ ABGESCHLOSSEN</div>
+        <h2 id="detail-title" class="detail-title"></h2>
+      </div>
+
+      <div class="detail-card mission-brief">
+        <div class="card-label">🎯 DEINE MISSION</div>
+        <p id="detail-description"></p>
+      </div>
+
+      <div class="detail-card">
+        <div class="card-label">📸 FOTO-BEWEIS</div>
+        <p id="detail-photo"></p>
+      </div>
+
+      <div class="detail-card">
+        <div class="card-label">📝 TEAM-TALK</div>
+        <p id="detail-talk"></p>
+      </div>
+    </div>
+
+    <div class="detail-actions">
+      <button id="back-btn" class="btn btn-secondary" type="button">← Zurück</button>
+      <button id="done-btn" class="btn btn-primary" type="button">Erledigt ✓</button>
+    </div>
+  </section>
+
+  <!-- Erfolgsmeldung + Konfetti -->
+  <div id="toast" class="toast" role="status"></div>
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+
+  <script src="js/missions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
